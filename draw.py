@@ -15,7 +15,7 @@ PAPER = (251, 247, 238)
 NAVY = (22, 38, 63)
 GOLD = (233, 185, 73)
 INK = (30, 32, 38)
-GREY = (84, 80, 72)
+GREY = (56, 54, 48)
 BORDER = (216, 210, 196)
 
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -110,19 +110,19 @@ def draw_tennis(d, cx, cy, colour):
 STORIES = [
     ("TAIWAN", (14, 124, 123), draw_ballot,
      "Taiwan votes to bring back nuclear power",
-     "Referendum passes 7,434,677 to 4,557,768; KMT wins 11 of 22 local posts"),
+     "Referendum 7,434,677 to 4,557,768; KMT wins 11 of 22 local posts"),
     ("VICTORIA, AUSTRALIA", (108, 74, 176), draw_parliament,
      "Victoria sweeps Labor out after 12 years",
      "Landslide win; Jess Wilson, 36, first popularly elected female premier"),
     ("AFGHANISTAN", (192, 57, 43), draw_blast,
      "Blast at Afghan school depot kills 10 pupils",
-     "Blast beside Shagai Middle School in Asadabad wounds 110, mostly children"),
+     "Blast beside Shagai School, Asadabad; 110 wounded, mostly children"),
     ("SAUDI ARABIA", (30, 122, 52), draw_shield,
      "Saudi defences stop missile aimed at Riyadh",
      "Third weapon fired at the kingdom in 72 hours; Houthi claims unconfirmed"),
     ("LOS ANGELES, USA", (217, 119, 6), draw_quake,
      "Magnitude 5.0 quake shakes Los Angeles",
-     "Off Manhattan Beach at 9:30 a.m.; windows break at LAX, 40+ aftershocks"),
+     "Manhattan Beach, 9:30 a.m.; windows break at LAX, 40+ aftershocks"),
     ("DAVIS CUP, BOLOGNA", (37, 99, 235), draw_tennis,
      "Alcaraz sends Spain into Davis Cup final",
      "Beats Britain's Arthur Fery 6\u20132, 6\u20131 in Bologna; Spain face Italy"),
@@ -147,9 +147,9 @@ def build():
     margin, gutter = 24, 24
     bw, bh = 476, 248
     top = 172
-    tag_f = font(BOLD, 21)
-    head_f = font(BOLD, 29)
-    det_f = font(PLAIN, 20)
+    tag_f = font(BOLD, 22)
+    head_f = font(BOLD, 31)
+    det_f = font(PLAIN, 22)
 
     for i, (tag, accent, icon, headline, detail) in enumerate(STORIES):
         col, row = i % 2, i // 2
@@ -170,11 +170,11 @@ def build():
         y = y0 + 96
         for line in lines[:2]:
             d.text((x0 + 24, y), line, font=head_f, fill=NAVY)
-            y += 36
+            y += 38
         y += 6
         for line in wrap(d, detail, det_f, bw - 48)[:2]:
             d.text((x0 + 24, y), line, font=det_f, fill=GREY)
-            y += 26
+            y += 29
 
     # Footer band: every story is from this one day.
     d.rectangle([0, 960, W, H], fill=NAVY)
